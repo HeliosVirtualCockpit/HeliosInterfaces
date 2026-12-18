@@ -41,19 +41,41 @@
       ]
     },
     {
-      "heliosType": "DCS.Common.ScaledNetworkValue",
+      "heliosType": "DCS.Common.FlagValue",
       "device": "ADI",
       "name": "ADI AUX Flag",
-      "description": "Mapped Output from lua min/max to desired range",
+      "description": "Current State of This Indicator",
       "exports": [
         {
-          "format": "%.5f",
+          "format": "%0.1f",
           "id": "14"
         }
+      ]
+    },
+    {
+      "heliosType": "DCS.Common.DCSBallRotation",
+      "device": "ADI",
+      "name": "ADI Ball Rotation",
+      "description": "Single value containing X, Y & Z movement of the ADI Ball.",
+      "exports": [
+        {
+          "id": "2050"
+        }
       ],
-      "valueDescription": "TODO: describe range of output values after calibration",
-      "unit": "Numeric",
-      "calibration": {
+      "calibration x": {
+        "points": [
+          {
+            "value": "-1.0",
+            "mappedValue": "-90"
+          },
+          {
+            "value": "1.0",
+            "mappedValue": "90"
+          }
+        ],
+        "precision": "1"
+      },
+      "calibration y": {
         "points": [
           {
             "value": "0.0",
@@ -64,23 +86,64 @@
             "mappedValue": "1.0"
           }
         ],
-        "precision": "5"
+        "precision": "1"
       },
-      "exposeunscaledvalue": true
+      "calibration z": {
+        "points": [
+          {
+            "value": "-1.0",
+            "mappedValue": "-180"
+          },
+          {
+            "value": "1.0",
+            "mappedValue": "180"
+          }
+        ],
+        "precision": "1"
+      }
     },
     {
       "heliosType": "DCS.Common.ScaledNetworkValue",
       "device": "ADI",
       "name": "ADI Bank",
-      "description": "Mapped Output from lua min/max to desired range",
+      "description": "Aircraft Bank -180 to 180 degrees",
       "exports": [
         {
           "format": "%.4f",
           "id": "18"
         }
       ],
-      "valueDescription": "TODO: describe range of output values after calibration",
+      "unit": "Degrees",
+      "valueDescription": "180 to -180",
+      "exposeunscaledvalue": true,
+      "calibration": {
+        "points": [
+          {
+            "value": "-1.0",
+            "mappedValue": "180"
+          },
+          {
+            "value": "1.0",
+            "mappedValue": "-180"
+          }
+        ],
+        "precision": "5"
+      }
+    },
+    {
+      "heliosType": "DCS.Common.ScaledNetworkValue",
+      "device": "ADI",
+      "name": "ADI Glide Slope Bar",
+      "description": "ILS Glide Slope Indicator",
+      "exports": [
+        {
+          "format": "%.3f",
+          "id": "21"
+        }
+      ],
       "unit": "Numeric",
+      "valueDescription": "-1 to 1",
+      "exposeunscaledvalue": false,
       "calibration": {
         "points": [
           {
@@ -92,24 +155,63 @@
             "mappedValue": "1.0"
           }
         ],
-        "precision": "4"
-      },
-      "exposeunscaledvalue": true
+        "precision": "5"
+      }
+    },
+    {
+      "heliosType": "DCS.Common.FlagValue",
+      "device": "ADI",
+      "name": "ADI GS Flag",
+      "description": "Current State of This Indicator",
+      "exports": [
+        {
+          "format": "%0.1f",
+          "id": "26"
+        }
+      ]
     },
     {
       "heliosType": "DCS.Common.ScaledNetworkValue",
       "device": "ADI",
-      "name": "ADI Glide Slope Bar",
-      "description": "Mapped Output from lua min/max to desired range",
+      "name": "ADI GS Pointer",
+      "description": "Gliode Pointer",
       "exports": [
         {
-          "format": "%.4f",
-          "id": "21"
+          "format": "%.3f",
+          "id": "27"
         }
       ],
       "unit": "Numeric",
-      "valueDescription": "TODO: describe range of output values after calibration",
-      "exposeunscaledvalue": true,
+      "valueDescription": "-1 to 1",
+      "exposeunscaledvalue": false,
+      "calibration": {
+        "points": [
+          {
+            "value": "-1.0",
+            "mappedValue": "-1.0"
+          },
+          {
+            "value": "1.0",
+            "mappedValue": "1.0"
+          }
+        ],
+        "precision": "5"
+      }
+    },
+    {
+      "heliosType": "DCS.Common.ScaledNetworkValue",
+      "device": "ADI",
+      "name": "ADI LOC Bar",
+      "description": "ILS Deviation Indicator",
+      "exports": [
+        {
+          "format": "%.3f",
+          "id": "20"
+        }
+      ],
+      "unit": "Numeric",
+      "valueDescription": "-1 to 1",
+      "exposeunscaledvalue": false,
       "calibration": {
         "points": [
           {
@@ -125,172 +227,56 @@
       }
     },
     {
-      "heliosType": "DCS.Common.ScaledNetworkValue",
-      "device": "ADI",
-      "name": "ADI GS Flag",
-      "description": "Mapped Output from lua min/max to desired range",
-      "exports": [
-        {
-          "format": "%.5f",
-          "id": "26"
-        }
-      ],
-      "valueDescription": "TODO: describe range of output values after calibration",
-      "unit": "Numeric",
-      "calibration": {
-        "points": [
-          {
-            "value": "0.0",
-            "mappedValue": "0.0"
-          },
-          {
-            "value": "1.0",
-            "mappedValue": "1.0"
-          }
-        ],
-        "precision": "5"
-      },
-      "exposeunscaledvalue": true
-    },
-    {
-      "heliosType": "DCS.Common.ScaledNetworkValue",
-      "device": "ADI",
-      "name": "ADI GS Pointer",
-      "description": "Mapped Output from lua min/max to desired range",
-      "exports": [
-        {
-          "format": "%.4f",
-          "id": "27"
-        }
-      ],
-      "valueDescription": "TODO: describe range of output values after calibration",
-      "unit": "Numeric",
-      "calibration": {
-        "points": [
-          {
-            "value": "-1.0",
-            "mappedValue": "-1.0"
-          },
-          {
-            "value": "1.0",
-            "mappedValue": "1.0"
-          }
-        ],
-        "precision": "4"
-      },
-      "exposeunscaledvalue": true
-    },
-    {
-      "heliosType": "DCS.Common.ScaledNetworkValue",
-      "device": "ADI",
-      "name": "ADI LOC Bar",
-      "description": "Mapped Output from lua min/max to desired range",
-      "exports": [
-        {
-          "format": "%.4f",
-          "id": "20"
-        }
-      ],
-      "valueDescription": "TODO: describe range of output values after calibration",
-      "unit": "Numeric",
-      "calibration": {
-        "points": [
-          {
-            "value": "-1.0",
-            "mappedValue": "-1.0"
-          },
-          {
-            "value": "1.0",
-            "mappedValue": "1.0"
-          }
-        ],
-        "precision": "4"
-      },
-      "exposeunscaledvalue": true
-    },
-    {
-      "heliosType": "DCS.Common.ScaledNetworkValue",
+      "heliosType": "DCS.Common.FlagValue",
       "device": "ADI",
       "name": "ADI LOC Flag",
-      "description": "Mapped Output from lua min/max to desired range",
+      "description": "Current State of This Indicator",
       "exports": [
         {
-          "format": "%.5f",
+          "format": "%0.1f",
           "id": "13"
         }
-      ],
-      "valueDescription": "TODO: describe range of output values after calibration",
-      "unit": "Numeric",
-      "calibration": {
-        "points": [
-          {
-            "value": "0.0",
-            "mappedValue": "0.0"
-          },
-          {
-            "value": "1.0",
-            "mappedValue": "1.0"
-          }
-        ],
-        "precision": "5"
-      },
-      "exposeunscaledvalue": true
+      ]
     },
     {
-      "heliosType": "DCS.Common.ScaledNetworkValue",
+      "heliosType": "DCS.Common.FlagValue",
       "device": "ADI",
       "name": "ADI Off Flag",
-      "description": "Mapped Output from lua min/max to desired range",
+      "description": "Current State of This Indicator",
       "exports": [
         {
-          "format": "%.5f",
+          "format": "%0.1f",
           "id": "25"
         }
-      ],
-      "valueDescription": "TODO: describe range of output values after calibration",
-      "unit": "Numeric",
-      "calibration": {
-        "points": [
-          {
-            "value": "0.0",
-            "mappedValue": "0.0"
-          },
-          {
-            "value": "1.0",
-            "mappedValue": "1.0"
-          }
-        ],
-        "precision": "5"
-      },
-      "exposeunscaledvalue": true
+      ]
     },
     {
       "heliosType": "DCS.Common.ScaledNetworkValue",
       "device": "ADI",
       "name": "ADI Pitch",
-      "description": "Mapped Output from lua min/max to desired range",
+      "description": "Aircraft Pitch -90 to 90 Degrees",
       "exports": [
         {
           "format": "%.4f",
           "id": "17"
         }
       ],
-      "valueDescription": "TODO: describe range of output values after calibration",
       "unit": "Numeric",
+      "valueDescription": "-90 to 90",
+      "exposeunscaledvalue": true,
       "calibration": {
         "points": [
           {
             "value": "-1.0",
-            "mappedValue": "-1.0"
+            "mappedValue": "-90"
           },
           {
             "value": "1.0",
-            "mappedValue": "1.0"
+            "mappedValue": "90"
           }
         ],
-        "precision": "4"
-      },
-      "exposeunscaledvalue": true
+        "precision": "5"
+      }
     },
     {
       "heliosType": "DCS.Common.Axis",
@@ -319,16 +305,16 @@
       "heliosType": "DCS.Common.ScaledNetworkValue",
       "device": "ADI",
       "name": "ADI Slip Bubble",
-      "description": "Mapped Output from lua min/max to desired range",
+      "description": "Side Slip Indicator",
       "exports": [
         {
-          "format": "%.4f",
+          "format": "%.3f",
           "id": "24"
         }
       ],
       "unit": "Numeric",
-      "valueDescription": "TODO: describe range of output values after calibration",
-      "exposeunscaledvalue": true,
+      "valueDescription": "-1 to 1",
+      "exposeunscaledvalue": false,
       "calibration": {
         "points": [
           {
@@ -340,50 +326,51 @@
             "mappedValue": "1.0"
           }
         ],
-        "precision": "4"
+        "precision": "5"
       }
     },
     {
       "heliosType": "DCS.Common.ScaledNetworkValue",
       "device": "ADI",
       "name": "ADI TurnRate",
-      "description": "Mapped Output from lua min/max to desired range",
+      "description": "Turn Indicator",
       "exports": [
         {
-          "format": "%.4f",
+          "format": "%.3f",
           "id": "23"
         }
       ],
-      "valueDescription": "TODO: describe range of output values after calibration",
       "unit": "Numeric",
+      "valueDescription": "-1 to 1",
+      "exposeunscaledvalue": false,
       "calibration": {
         "points": [
           {
-            "value": "-3",
-            "mappedValue": "-3"
+            "value": "-1.0",
+            "mappedValue": "-1.0"
           },
           {
-            "value": "3",
-            "mappedValue": "3"
+            "value": "1.0",
+            "mappedValue": "1.0"
           }
         ],
-        "precision": "4"
-      },
-      "exposeunscaledvalue": true
+        "precision": "5"
+      }
     },
     {
       "heliosType": "DCS.Common.ScaledNetworkValue",
       "device": "Airspeed Indicator",
       "name": "Airspeed Indicator",
-      "description": "Mapped Output from lua min/max to desired range",
+      "description": "Indicated Airspeed o to 850 knots",
       "exports": [
         {
-          "format": "%.5f",
+          "format": "%.4f",
           "id": "48"
         }
       ],
-      "valueDescription": "TODO: describe range of output values after calibration",
-      "unit": "Numeric",
+      "unit": "Knots",
+      "valueDescription": "0 to 850 Knots",
+      "exposeunscaledvalue": true,
       "calibration": {
         "points": [
           {
@@ -391,27 +378,27 @@
             "mappedValue": "0.0"
           },
           {
-            "value": "1.0",
-            "mappedValue": "1.0"
+            "value": "0.85",
+            "mappedValue": "850"
           }
         ],
         "precision": "5"
-      },
-      "exposeunscaledvalue": true
+      }
     },
     {
       "heliosType": "DCS.Common.ScaledNetworkValue",
       "device": "Airspeed Indicator",
       "name": "Mach Indicator",
-      "description": "Mapped Output from lua min/max to desired range",
+      "description": "Mach Normalized in 0 to 1",
       "exports": [
         {
-          "format": "%.5f",
+          "format": "%.4f",
           "id": "49"
         }
       ],
-      "valueDescription": "TODO: describe range of output values after calibration",
       "unit": "Numeric",
+      "valueDescription": "0 to 1",
+      "exposeunscaledvalue": false,
       "calibration": {
         "points": [
           {
@@ -424,22 +411,22 @@
           }
         ],
         "precision": "5"
-      },
-      "exposeunscaledvalue": true
+      }
     },
     {
       "heliosType": "DCS.Common.ScaledNetworkValue",
       "device": "Airspeed Indicator",
       "name": "Max Airspeed",
-      "description": "Mapped Output from lua min/max to desired range",
+      "description": "Max Airframe Apeed",
       "exports": [
         {
-          "format": "%.5f",
+          "format": "%.3f",
           "id": "47"
         }
       ],
-      "valueDescription": "TODO: describe range of output values after calibration",
-      "unit": "Numeric",
+      "unit": "Knots",
+      "valueDescription": "0 to 850",
+      "exposeunscaledvalue": true,
       "calibration": {
         "points": [
           {
@@ -447,27 +434,27 @@
             "mappedValue": "0.0"
           },
           {
-            "value": "1.0",
-            "mappedValue": "1.0"
+            "value": "0.85",
+            "mappedValue": "850"
           }
         ],
         "precision": "5"
-      },
-      "exposeunscaledvalue": true
+      }
     },
     {
       "heliosType": "DCS.Common.ScaledNetworkValue",
       "device": "Airspeed Indicator",
       "name": "Set Airspeed",
-      "description": "Mapped Output from lua min/max to desired range",
+      "description": "Set Airspeed Index",
       "exports": [
         {
-          "format": "%.5f",
+          "format": "%.3f",
           "id": "70"
         }
       ],
-      "valueDescription": "TODO: describe range of output values after calibration",
       "unit": "Numeric",
+      "valueDescription": "0 to 1",
+      "exposeunscaledvalue": false,
       "calibration": {
         "points": [
           {
@@ -480,8 +467,7 @@
           }
         ],
         "precision": "5"
-      },
-      "exposeunscaledvalue": true
+      }
     },
     {
       "heliosType": "DCS.Common.RotaryEncoder",
@@ -509,116 +495,43 @@
       }
     },
     {
-      "heliosType": "DCS.Common.ScaledNetworkValue",
-      "device": "Altimeter",
-      "name": "Altimeter 10 ft count",
-      "description": "Mapped Output from lua min/max to desired range",
-      "exports": [
-        {
-          "format": "%.5f",
-          "id": "55"
-        }
-      ],
-      "unit": "Numeric",
-      "valueDescription": "TODO: describe range of output values after calibration",
-      "exposeunscaledvalue": true,
-      "calibration": {
-        "points": [
-          {
-            "value": "0.0",
-            "mappedValue": "0.0"
-          },
-          {
-            "value": "1.0",
-            "mappedValue": "1.0"
-          }
-        ],
-        "precision": "5"
-      }
-    },
-    {
-      "heliosType": "DCS.Common.ScaledNetworkValue",
+      "heliosType": "DCS.Common.NetworkValue",
       "device": "Altimeter",
       "name": "Altimeter 100 ft count",
-      "description": "Mapped Output from lua min/max to desired range",
+      "description": "Numeric Value Between 0 and 1",
       "exports": [
         {
-          "format": "%.5f",
+          "format": "%0.3f",
           "id": "54"
         }
       ],
-      "valueDescription": "TODO: describe range of output values after calibration",
-      "unit": "Numeric",
-      "calibration": {
-        "points": [
-          {
-            "value": "0.0",
-            "mappedValue": "0.0"
-          },
-          {
-            "value": "1.0",
-            "mappedValue": "1.0"
-          }
-        ],
-        "precision": "5"
-      },
-      "exposeunscaledvalue": true
+      "unit": "Numeric"
     },
     {
-      "heliosType": "DCS.Common.ScaledNetworkValue",
+      "heliosType": "DCS.Common.NetworkValue",
       "device": "Altimeter",
       "name": "Altimeter 1000 ft count",
-      "description": "Mapped Output from lua min/max to desired range",
+      "description": "Numeric Value Between 0 and 1",
       "exports": [
         {
-          "format": "%.5f",
+          "format": "%0.3f",
           "id": "53"
         }
       ],
-      "valueDescription": "TODO: describe range of output values after calibration",
-      "unit": "Numeric",
-      "calibration": {
-        "points": [
-          {
-            "value": "0.0",
-            "mappedValue": "0.0"
-          },
-          {
-            "value": "1.0",
-            "mappedValue": "1.0"
-          }
-        ],
-        "precision": "5"
-      },
-      "exposeunscaledvalue": true
+      "unit": "Numeric"
     },
     {
-      "heliosType": "DCS.Common.ScaledNetworkValue",
+      "heliosType": "DCS.Common.NetworkValue",
       "device": "Altimeter",
       "name": "Altimeter 10000 ft count",
-      "description": "Mapped Output from lua min/max to desired range",
+      "description": "Numeric Value Between 0 and 1",
       "exports": [
         {
-          "format": "%.5f",
+          "format": "%0.3f",
           "id": "52"
         }
       ],
-      "valueDescription": "TODO: describe range of output values after calibration",
-      "unit": "Numeric",
-      "calibration": {
-        "points": [
-          {
-            "value": "0.0",
-            "mappedValue": "0.0"
-          },
-          {
-            "value": "1.0",
-            "mappedValue": "1.0"
-          }
-        ],
-        "precision": "5"
-      },
-      "exposeunscaledvalue": true
+      "unit": "Numeric"
     },
     {
       "heliosType": "DCS.Common.RotaryEncoder",
@@ -649,15 +562,15 @@
       "heliosType": "DCS.Common.ScaledNetworkValue",
       "device": "Altimeter",
       "name": "Altimeter Needle",
-      "description": "Mapped Output from lua min/max to desired range",
+      "description": "Baro Alt Needle  0 to 1000 feet",
       "exports": [
         {
-          "format": "%.5f",
+          "format": "%.3f",
           "id": "51"
         }
       ],
-      "unit": "Numeric",
-      "valueDescription": "TODO: describe range of output values after calibration",
+      "unit": "Feet",
+      "valueDescription": "0 to 1000",
       "exposeunscaledvalue": true,
       "calibration": {
         "points": [
@@ -667,165 +580,117 @@
           },
           {
             "value": "1.0",
-            "mappedValue": "1.0"
+            "mappedValue": "1000"
           }
         ],
         "precision": "5"
       }
     },
     {
-      "heliosType": "DCS.Common.ScaledNetworkValue",
+      "heliosType": "DCS.Common.NetworkValue",
       "device": "Altimeter",
       "name": "Altimeter PNEU Flag",
-      "description": "Mapped Output from lua min/max to desired range",
+      "description": "Numeric Value Between 0 and 1",
       "exports": [
         {
-          "format": "%.5f",
+          "format": "%0.3f",
           "id": "61"
         }
       ],
-      "valueDescription": "TODO: describe range of output values after calibration",
-      "unit": "Numeric",
-      "calibration": {
-        "points": [
-          {
-            "value": "0.0",
-            "mappedValue": "0.0"
-          },
-          {
-            "value": "1.0",
-            "mappedValue": "1.0"
-          }
-        ],
-        "precision": "5"
-      },
-      "exposeunscaledvalue": true
+      "unit": "Numeric"
     },
     {
-      "heliosType": "DCS.Common.ScaledNetworkValue",
+      "heliosType": "DCS.Common.NetworkValue",
       "device": "Altimeter",
-      "name": "Bar Pressure Drum xxx1",
-      "description": "Mapped Output from lua min/max to desired range",
+      "name": "Altitude Combined",
+      "description": "Numeric Value Between 0 and 1",
       "exports": [
         {
-          "format": "%.5f",
-          "id": "59"
+          "format": "%0.3f",
+          "id": "2183"
         }
       ],
-      "unit": "Numeric",
-      "valueDescription": "TODO: describe range of output values after calibration",
-      "exposeunscaledvalue": true,
-      "calibration": {
-        "points": [
-          {
-            "value": "0.0",
-            "mappedValue": "0.0"
-          },
-          {
-            "value": "1.0",
-            "mappedValue": "1.0"
-          }
-        ],
-        "precision": "5"
-      }
+      "unit": "Numeric"
     },
     {
-      "heliosType": "DCS.Common.ScaledNetworkValue",
+      "heliosType": "DCS.Common.NetworkValue",
       "device": "Altimeter",
       "name": "Baro Pressure Drum 1xxx",
-      "description": "Mapped Output from lua min/max to desired range",
+      "description": "Numeric Value Between 0 and 1",
       "exports": [
         {
-          "format": "%.5f",
+          "format": "%0.3f",
           "id": "56"
         }
       ],
-      "unit": "Numeric",
-      "valueDescription": "TODO: describe range of output values after calibration",
-      "exposeunscaledvalue": true,
-      "calibration": {
-        "points": [
-          {
-            "value": "0.0",
-            "mappedValue": "0.0"
-          },
-          {
-            "value": "1.0",
-            "mappedValue": "1.0"
-          }
-        ],
-        "precision": "5"
-      }
+      "unit": "Numeric"
     },
     {
-      "heliosType": "DCS.Common.ScaledNetworkValue",
+      "heliosType": "DCS.Common.NetworkValue",
       "device": "Altimeter",
       "name": "Baro Pressure Drum x1xx",
-      "description": "Mapped Output from lua min/max to desired range",
+      "description": "Numeric Value Between 0 and 1",
       "exports": [
         {
-          "format": "%.5f",
+          "format": "%0.3f",
           "id": "57"
         }
       ],
-      "unit": "Numeric",
-      "valueDescription": "TODO: describe range of output values after calibration",
-      "exposeunscaledvalue": true,
-      "calibration": {
-        "points": [
-          {
-            "value": "0.0",
-            "mappedValue": "0.0"
-          },
-          {
-            "value": "1.0",
-            "mappedValue": "1.0"
-          }
-        ],
-        "precision": "5"
-      }
+      "unit": "Numeric"
     },
     {
-      "heliosType": "DCS.Common.ScaledNetworkValue",
+      "heliosType": "DCS.Common.NetworkValue",
       "device": "Altimeter",
       "name": "Baro Pressure Drum xx1x",
-      "description": "Mapped Output from lua min/max to desired range",
+      "description": "Numeric Value Between 0 and 1",
       "exports": [
         {
-          "format": "%.5f",
+          "format": "%0.3f",
           "id": "58"
         }
       ],
-      "unit": "Numeric",
-      "valueDescription": "TODO: describe range of output values after calibration",
-      "exposeunscaledvalue": true,
-      "calibration": {
-        "points": [
-          {
-            "value": "0.0",
-            "mappedValue": "0.0"
-          },
-          {
-            "value": "1.0",
-            "mappedValue": "1.0"
-          }
-        ],
-        "precision": "5"
-      }
+      "unit": "Numeric"
+    },
+    {
+      "heliosType": "DCS.Common.NetworkValue",
+      "device": "Altimeter",
+      "name": "Baro Pressure Drum xxx1",
+      "description": "Numeric Value Between 0 and 1",
+      "exports": [
+        {
+          "format": "%0.3f",
+          "id": "59"
+        }
+      ],
+      "unit": "Numeric"
+    },
+    {
+      "heliosType": "DCS.Common.NetworkValue",
+      "device": "Altimeter",
+      "name": "Pressure Total",
+      "description": "Numeric Value Between 0 and 2992",
+      "exports": [
+        {
+          "format": "%0.4f",
+          "id": "2182"
+        }
+      ],
+      "unit": "Numeric"
     },
     {
       "heliosType": "DCS.Common.ScaledNetworkValue",
       "device": "AoA",
       "name": "AoA Value",
-      "description": "Mapped Output from lua min/max to desired range",
+      "description": "Angle of Attack -1 to 1 Rep -35 to 35 Degrees",
       "exports": [
         {
-          "format": "%.4f",
+          "format": "%.3f",
           "id": "15"
         }
       ],
-      "valueDescription": "TODO: describe range of output values after calibration",
       "unit": "Numeric",
+      "valueDescription": "-1 to 1",
+      "exposeunscaledvalue": false,
       "calibration": {
         "points": [
           {
@@ -837,9 +702,8 @@
             "mappedValue": "1.0"
           }
         ],
-        "precision": "4"
-      },
-      "exposeunscaledvalue": true
+        "precision": "5"
+      }
     },
     {
       "heliosType": "DCS.Common.Switch",
@@ -1566,15 +1430,16 @@
       "heliosType": "DCS.Common.ScaledNetworkValue",
       "device": "Clock",
       "name": "Current Time Hours",
-      "description": "Mapped Output from lua min/max to desired range",
+      "description": "Hour Hand 0 to 12",
       "exports": [
         {
-          "format": "%.5f",
+          "format": "%.3f",
           "id": "621"
         }
       ],
-      "valueDescription": "TODO: describe range of output values after calibration",
-      "unit": "Numeric",
+      "unit": "Hours",
+      "valueDescription": "0 to 12",
+      "exposeunscaledvalue": true,
       "calibration": {
         "points": [
           {
@@ -1583,26 +1448,26 @@
           },
           {
             "value": "1.0",
-            "mappedValue": "1.0"
+            "mappedValue": "12"
           }
         ],
         "precision": "5"
-      },
-      "exposeunscaledvalue": true
+      }
     },
     {
       "heliosType": "DCS.Common.ScaledNetworkValue",
       "device": "Clock",
       "name": "Current Time Minutes",
-      "description": "Mapped Output from lua min/max to desired range",
+      "description": "Minute Hand 0 to 60",
       "exports": [
         {
-          "format": "%.5f",
+          "format": "%.3f",
           "id": "622"
         }
       ],
-      "valueDescription": "TODO: describe range of output values after calibration",
-      "unit": "Numeric",
+      "unit": "Minutes",
+      "valueDescription": "0 to 60",
+      "exposeunscaledvalue": true,
       "calibration": {
         "points": [
           {
@@ -1611,26 +1476,26 @@
           },
           {
             "value": "1.0",
-            "mappedValue": "1.0"
+            "mappedValue": "60"
           }
         ],
         "precision": "5"
-      },
-      "exposeunscaledvalue": true
+      }
     },
     {
       "heliosType": "DCS.Common.ScaledNetworkValue",
       "device": "Clock",
       "name": "Elapsed Time Minutes",
-      "description": "Mapped Output from lua min/max to desired range",
+      "description": "Minute Elapsed Hand 0 to 60",
       "exports": [
         {
-          "format": "%.5f",
+          "format": "%.3f",
           "id": "623"
         }
       ],
-      "valueDescription": "TODO: describe range of output values after calibration",
-      "unit": "Numeric",
+      "unit": "Minutes",
+      "valueDescription": "0 to 60",
+      "exposeunscaledvalue": true,
       "calibration": {
         "points": [
           {
@@ -1639,26 +1504,26 @@
           },
           {
             "value": "1.0",
-            "mappedValue": "1.0"
+            "mappedValue": "60"
           }
         ],
         "precision": "5"
-      },
-      "exposeunscaledvalue": true
+      }
     },
     {
       "heliosType": "DCS.Common.ScaledNetworkValue",
       "device": "Clock",
       "name": "Elapsed Time Seconds",
-      "description": "Mapped Output from lua min/max to desired range",
+      "description": "Second Hand Elapsed 0 to 60",
       "exports": [
         {
-          "format": "%.5f",
+          "format": "%.3f",
           "id": "624"
         }
       ],
-      "valueDescription": "TODO: describe range of output values after calibration",
-      "unit": "Numeric",
+      "unit": "Seconds",
+      "valueDescription": "0 to 60",
+      "exposeunscaledvalue": true,
       "calibration": {
         "points": [
           {
@@ -1667,12 +1532,11 @@
           },
           {
             "value": "1.0",
-            "mappedValue": "1.0"
+            "mappedValue": "60"
           }
         ],
         "precision": "5"
-      },
-      "exposeunscaledvalue": true
+      }
     },
     {
       "heliosType": "DCS.Common.PushButton",
@@ -2066,34 +1930,6 @@
       ]
     },
     {
-      "heliosType": "DCS.Common.ScaledNetworkValue",
-      "device": "Cockpit Mechanics",
-      "name": "Canopy Position",
-      "description": "Mapped Output from lua min/max to desired range",
-      "exports": [
-        {
-          "format": "%.5f",
-          "id": "7"
-        }
-      ],
-      "valueDescription": "TODO: describe range of output values after calibration",
-      "unit": "Numeric",
-      "calibration": {
-        "points": [
-          {
-            "value": "0.0",
-            "mappedValue": "0.0"
-          },
-          {
-            "value": "1.0",
-            "mappedValue": "1.0"
-          }
-        ],
-        "precision": "5"
-      },
-      "exposeunscaledvalue": true
-    },
-    {
       "heliosType": "DCS.Common.Switch",
       "device": "Cockpit Mechanics",
       "name": "Canopy Switch, OPEN/HOLD/CLOSE(momentarily)",
@@ -2206,34 +2042,6 @@
           "actionId": "3014"
         }
       ]
-    },
-    {
-      "heliosType": "DCS.Common.ScaledNetworkValue",
-      "device": "Cockpit Mechanics",
-      "name": "Seat Height",
-      "description": "Mapped Output from lua min/max to desired range",
-      "exports": [
-        {
-          "format": "%.4f",
-          "id": "783"
-        }
-      ],
-      "valueDescription": "TODO: describe range of output values after calibration",
-      "unit": "Numeric",
-      "calibration": {
-        "points": [
-          {
-            "value": "-1.0",
-            "mappedValue": "-1.0"
-          },
-          {
-            "value": "1.0",
-            "mappedValue": "1.0"
-          }
-        ],
-        "precision": "4"
-      },
-      "exposeunscaledvalue": true
     },
     {
       "heliosType": "DCS.Common.Switch",
@@ -3503,43 +3311,44 @@
       "heliosType": "DCS.Common.ScaledNetworkValue",
       "device": "Engine",
       "name": "Engine FTIT Indicator",
-      "description": "Mapped Output from lua min/max to desired range",
+      "description": "Exhaust Degrees 200 to 1200 Celcius",
       "exports": [
         {
-          "format": "%.5f",
+          "format": "%.3f",
           "id": "96"
         }
       ],
-      "valueDescription": "TODO: describe range of output values after calibration",
-      "unit": "Numeric",
+      "unit": "Celsius",
+      "valueDescription": "200 to 1200",
+      "exposeunscaledvalue": true,
       "calibration": {
         "points": [
           {
             "value": "0.0",
-            "mappedValue": "0.0"
+            "mappedValue": "200"
           },
           {
             "value": "1.0",
-            "mappedValue": "1.0"
+            "mappedValue": "1200"
           }
         ],
         "precision": "5"
-      },
-      "exposeunscaledvalue": true
+      }
     },
     {
       "heliosType": "DCS.Common.ScaledNetworkValue",
       "device": "Engine",
       "name": "Engine Nozzle Position Indicator",
-      "description": "Mapped Output from lua min/max to desired range",
+      "description": "Nozzle Position 0 to 103 Percent",
       "exports": [
         {
-          "format": "%.5f",
+          "format": "%.3f",
           "id": "94"
         }
       ],
-      "valueDescription": "TODO: describe range of output values after calibration",
       "unit": "Numeric",
+      "valueDescription": "0 to 103",
+      "exposeunscaledvalue": true,
       "calibration": {
         "points": [
           {
@@ -3548,26 +3357,26 @@
           },
           {
             "value": "1.0",
-            "mappedValue": "1.0"
+            "mappedValue": "103"
           }
         ],
         "precision": "5"
-      },
-      "exposeunscaledvalue": true
+      }
     },
     {
       "heliosType": "DCS.Common.ScaledNetworkValue",
       "device": "Engine",
       "name": "Engine Tachometer Indicator",
-      "description": "Mapped Output from lua min/max to desired range",
+      "description": "Eninge RPM 0 to 110",
       "exports": [
         {
-          "format": "%.5f",
+          "format": "%.3f",
           "id": "95"
         }
       ],
-      "valueDescription": "TODO: describe range of output values after calibration",
-      "unit": "Numeric",
+      "unit": "RPMPercent",
+      "valueDescription": "0 to 110",
+      "exposeunscaledvalue": true,
       "calibration": {
         "points": [
           {
@@ -3576,12 +3385,11 @@
           },
           {
             "value": "1.0",
-            "mappedValue": "1.0"
+            "mappedValue": "110"
           }
         ],
         "precision": "5"
-      },
-      "exposeunscaledvalue": true
+      }
     },
     {
       "heliosType": "DCS.Common.PushButton",
@@ -3666,15 +3474,16 @@
       "heliosType": "DCS.Common.ScaledNetworkValue",
       "device": "Engine",
       "name": "Oil Pressure Indicator",
-      "description": "Mapped Output from lua min/max to desired range",
+      "description": "Oil Pressure Percent 0 to 100",
       "exports": [
         {
-          "format": "%.5f",
+          "format": "%.3f",
           "id": "93"
         }
       ],
-      "valueDescription": "TODO: describe range of output values after calibration",
       "unit": "Numeric",
+      "valueDescription": "0 to 100",
+      "exposeunscaledvalue": true,
       "calibration": {
         "points": [
           {
@@ -3683,12 +3492,11 @@
           },
           {
             "value": "1.0",
-            "mappedValue": "1.0"
+            "mappedValue": "100"
           }
         ],
         "precision": "5"
-      },
-      "exposeunscaledvalue": true
+      }
     },
     {
       "heliosType": "DCS.Common.Switch",
@@ -3808,15 +3616,16 @@
       "heliosType": "DCS.Common.ScaledNetworkValue",
       "device": "EPU",
       "name": "Hydrazin Volume Indicator",
-      "description": "Mapped Output from lua min/max to desired range",
+      "description": "Position of this Needle 0 to 100 Percent",
       "exports": [
         {
-          "format": "%.5f",
+          "format": "%.3f",
           "id": "617"
         }
       ],
-      "valueDescription": "TODO: describe range of output values after calibration",
       "unit": "Numeric",
+      "valueDescription": "0 to 100",
+      "exposeunscaledvalue": true,
       "calibration": {
         "points": [
           {
@@ -3825,12 +3634,11 @@
           },
           {
             "value": "1.0",
-            "mappedValue": "1.0"
+            "mappedValue": "100"
           }
         ],
         "precision": "5"
-      },
-      "exposeunscaledvalue": true
+      }
     },
     {
       "heliosType": "DCS.Common.Axis",
@@ -4183,144 +3991,56 @@
       ]
     },
     {
-      "heliosType": "DCS.Common.ScaledNetworkValue",
+      "heliosType": "DCS.Common.NetworkValue",
       "device": "Fuel System",
-      "name": "Fuel Flow Counter 1",
-      "description": "Mapped Output from lua min/max to desired range",
+      "name": "Fuel Flow Combined",
+      "description": "Numeric Value Between 0 and 5000",
       "exports": [
         {
-          "format": "%.5f",
-          "id": "92"
+          "format": "%0.3f",
+          "id": "2181"
         }
       ],
-      "unit": "Numeric",
-      "valueDescription": "TODO: describe range of output values after calibration",
-      "exposeunscaledvalue": true,
-      "calibration": {
-        "points": [
-          {
-            "value": "0.0",
-            "mappedValue": "0.0"
-          },
-          {
-            "value": "1.0",
-            "mappedValue": "1.0"
-          }
-        ],
-        "precision": "5"
-      }
+      "unit": "Numeric"
     },
     {
-      "heliosType": "DCS.Common.ScaledNetworkValue",
-      "device": "Fuel System",
-      "name": "Fuel Flow Counter 10",
-      "description": "Mapped Output from lua min/max to desired range",
-      "exports": [
-        {
-          "format": "%.5f",
-          "id": "91"
-        }
-      ],
-      "unit": "Numeric",
-      "valueDescription": "TODO: describe range of output values after calibration",
-      "exposeunscaledvalue": true,
-      "calibration": {
-        "points": [
-          {
-            "value": "0.0",
-            "mappedValue": "0.0"
-          },
-          {
-            "value": "1.0",
-            "mappedValue": "1.0"
-          }
-        ],
-        "precision": "5"
-      }
-    },
-    {
-      "heliosType": "DCS.Common.ScaledNetworkValue",
+      "heliosType": "DCS.Common.NetworkValue",
       "device": "Fuel System",
       "name": "Fuel Flow Counter 100",
-      "description": "Mapped Output from lua min/max to desired range",
+      "description": "Numeric Value Between 0 and 1",
       "exports": [
         {
-          "format": "%.5f",
+          "format": "%0.3f",
           "id": "90"
         }
       ],
-      "valueDescription": "TODO: describe range of output values after calibration",
-      "unit": "Numeric",
-      "calibration": {
-        "points": [
-          {
-            "value": "0.0",
-            "mappedValue": "0.0"
-          },
-          {
-            "value": "1.0",
-            "mappedValue": "1.0"
-          }
-        ],
-        "precision": "5"
-      },
-      "exposeunscaledvalue": true
+      "unit": "Numeric"
     },
     {
-      "heliosType": "DCS.Common.ScaledNetworkValue",
+      "heliosType": "DCS.Common.NetworkValue",
       "device": "Fuel System",
       "name": "Fuel Flow Counter 10k",
-      "description": "Mapped Output from lua min/max to desired range",
+      "description": "Numeric Value Between 0 and 1",
       "exports": [
         {
-          "format": "%.5f",
+          "format": "%0.3f",
           "id": "88"
         }
       ],
-      "valueDescription": "TODO: describe range of output values after calibration",
-      "unit": "Numeric",
-      "calibration": {
-        "points": [
-          {
-            "value": "0.0",
-            "mappedValue": "0.0"
-          },
-          {
-            "value": "1.0",
-            "mappedValue": "1.0"
-          }
-        ],
-        "precision": "5"
-      },
-      "exposeunscaledvalue": true
+      "unit": "Numeric"
     },
     {
-      "heliosType": "DCS.Common.ScaledNetworkValue",
+      "heliosType": "DCS.Common.NetworkValue",
       "device": "Fuel System",
       "name": "Fuel Flow Counter 1k",
-      "description": "Mapped Output from lua min/max to desired range",
+      "description": "Numeric Value Between 0 and 1",
       "exports": [
         {
-          "format": "%.5f",
+          "format": "%0.3f",
           "id": "89"
         }
       ],
-      "valueDescription": "TODO: describe range of output values after calibration",
-      "unit": "Numeric",
-      "calibration": {
-        "points": [
-          {
-            "value": "0.0",
-            "mappedValue": "0.0"
-          },
-          {
-            "value": "1.0",
-            "mappedValue": "1.0"
-          }
-        ],
-        "precision": "5"
-      },
-      "exposeunscaledvalue": true
+      "unit": "Numeric"
     },
     {
       "heliosType": "DCS.Common.Switch",
@@ -4424,15 +4144,16 @@
       "heliosType": "DCS.Common.ScaledNetworkValue",
       "device": "Fuel System",
       "name": "Fuel Quantity Indicator AL",
-      "description": "Mapped Output from lua min/max to desired range",
+      "description": "Fuel qty from 0 to 5000 Pounds",
       "exports": [
         {
-          "format": "%.5f",
+          "format": "%.3f",
           "id": "613"
         }
       ],
-      "valueDescription": "TODO: describe range of output values after calibration",
-      "unit": "Numeric",
+      "unit": "Pounds",
+      "valueDescription": "0 to 5000",
+      "exposeunscaledvalue": true,
       "calibration": {
         "points": [
           {
@@ -4441,26 +4162,26 @@
           },
           {
             "value": "1.0",
-            "mappedValue": "1.0"
+            "mappedValue": "5000"
           }
         ],
         "precision": "5"
-      },
-      "exposeunscaledvalue": true
+      }
     },
     {
       "heliosType": "DCS.Common.ScaledNetworkValue",
       "device": "Fuel System",
       "name": "Fuel Quantity Indicator FR",
-      "description": "Mapped Output from lua min/max to desired range",
+      "description": "Fuel qty from 0 to 5000 Pounds",
       "exports": [
         {
-          "format": "%.5f",
+          "format": "%.3f",
           "id": "614"
         }
       ],
-      "valueDescription": "TODO: describe range of output values after calibration",
-      "unit": "Numeric",
+      "unit": "Pounds",
+      "valueDescription": "0 to 5000",
+      "exposeunscaledvalue": true,
       "calibration": {
         "points": [
           {
@@ -4469,96 +4190,63 @@
           },
           {
             "value": "1.0",
-            "mappedValue": "1.0"
+            "mappedValue": "5000"
           }
         ],
         "precision": "5"
-      },
-      "exposeunscaledvalue": true
+      }
     },
     {
-      "heliosType": "DCS.Common.ScaledNetworkValue",
+      "heliosType": "DCS.Common.NetworkValue",
       "device": "Fuel System",
-      "name": "Fuel Totalizer Counter 100",
-      "description": "Mapped Output from lua min/max to desired range",
+      "name": "Fuel Total Combined",
+      "description": "Numeric Value Between 0 and 99999",
       "exports": [
         {
-          "format": "%.5f",
+          "format": "%0.3f",
+          "id": "2180"
+        }
+      ],
+      "unit": "Numeric"
+    },
+    {
+      "heliosType": "DCS.Common.NetworkValue",
+      "device": "Fuel System",
+      "name": "Fuel Totalizer Counter 100",
+      "description": "Numeric Value Between 0 and 1",
+      "exports": [
+        {
+          "format": "%0.3f",
           "id": "732"
         }
       ],
-      "valueDescription": "TODO: describe range of output values after calibration",
-      "unit": "Numeric",
-      "calibration": {
-        "points": [
-          {
-            "value": "0.0",
-            "mappedValue": "0.0"
-          },
-          {
-            "value": "1.0",
-            "mappedValue": "1.0"
-          }
-        ],
-        "precision": "5"
-      },
-      "exposeunscaledvalue": true
+      "unit": "Numeric"
     },
     {
-      "heliosType": "DCS.Common.ScaledNetworkValue",
+      "heliosType": "DCS.Common.NetworkValue",
       "device": "Fuel System",
       "name": "Fuel Totalizer Counter 10K",
-      "description": "Mapped Output from lua min/max to desired range",
+      "description": "Numeric Value Between 0 and 1",
       "exports": [
         {
-          "format": "%.5f",
+          "format": "%0.3f",
           "id": "730"
         }
       ],
-      "valueDescription": "TODO: describe range of output values after calibration",
-      "unit": "Numeric",
-      "calibration": {
-        "points": [
-          {
-            "value": "0.0",
-            "mappedValue": "0.0"
-          },
-          {
-            "value": "1.0",
-            "mappedValue": "1.0"
-          }
-        ],
-        "precision": "5"
-      },
-      "exposeunscaledvalue": true
+      "unit": "Numeric"
     },
     {
-      "heliosType": "DCS.Common.ScaledNetworkValue",
+      "heliosType": "DCS.Common.NetworkValue",
       "device": "Fuel System",
       "name": "Fuel Totalizer Counter 1K",
-      "description": "Mapped Output from lua min/max to desired range",
+      "description": "Numeric Value Between 0 and 1",
       "exports": [
         {
-          "format": "%.5f",
+          "format": "%0.3f",
           "id": "731"
         }
       ],
-      "valueDescription": "TODO: describe range of output values after calibration",
-      "unit": "Numeric",
-      "calibration": {
-        "points": [
-          {
-            "value": "0.0",
-            "mappedValue": "0.0"
-          },
-          {
-            "value": "1.0",
-            "mappedValue": "1.0"
-          }
-        ],
-        "precision": "5"
-      },
-      "exposeunscaledvalue": true
+      "unit": "Numeric"
     },
     {
       "heliosType": "DCS.Common.Switch",
@@ -5036,15 +4724,16 @@
       "heliosType": "DCS.Common.ScaledNetworkValue",
       "device": "Hydraulic Pressure Indicators",
       "name": "System A Pressure",
-      "description": "Mapped Output from lua min/max to desired range",
+      "description": "Hydraulic Pressure A 0 to 4000",
       "exports": [
         {
-          "format": "%.5f",
+          "format": "%.3f",
           "id": "615"
         }
       ],
-      "valueDescription": "TODO: describe range of output values after calibration",
-      "unit": "Numeric",
+      "unit": "PoundsPerSquareInch",
+      "valueDescription": "0 to 4000",
+      "exposeunscaledvalue": true,
       "calibration": {
         "points": [
           {
@@ -5053,26 +4742,26 @@
           },
           {
             "value": "1.0",
-            "mappedValue": "1.0"
+            "mappedValue": "4000"
           }
         ],
         "precision": "5"
-      },
-      "exposeunscaledvalue": true
+      }
     },
     {
       "heliosType": "DCS.Common.ScaledNetworkValue",
       "device": "Hydraulic Pressure Indicators",
       "name": "System B Pressure",
-      "description": "Mapped Output from lua min/max to desired range",
+      "description": "Hydraulic Pressure B 0 to 4000",
       "exports": [
         {
-          "format": "%.5f",
+          "format": "%.3f",
           "id": "616"
         }
       ],
-      "valueDescription": "TODO: describe range of output values after calibration",
-      "unit": "Numeric",
+      "unit": "PoundsPerSquareInch",
+      "valueDescription": "0 to 4000",
+      "exposeunscaledvalue": true,
       "calibration": {
         "points": [
           {
@@ -5081,12 +4770,11 @@
           },
           {
             "value": "1.0",
-            "mappedValue": "1.0"
+            "mappedValue": "4000"
           }
         ],
         "precision": "5"
-      },
-      "exposeunscaledvalue": true
+      }
     },
     {
       "heliosType": "DCS.Common.Switch",
@@ -5115,116 +4803,56 @@
       ]
     },
     {
-      "heliosType": "DCS.Common.ScaledNetworkValue",
+      "heliosType": "DCS.Common.NetworkValue",
       "device": "IFF",
       "name": "IFF Code Digit 1",
-      "description": "Mapped Output from lua min/max to desired range",
+      "description": "Numeric Value Between 0 and 1",
       "exports": [
         {
-          "format": "%.5f",
+          "format": "%0.3f",
           "id": "546"
         }
       ],
-      "valueDescription": "TODO: describe range of output values after calibration",
-      "unit": "Numeric",
-      "calibration": {
-        "points": [
-          {
-            "value": "0.0",
-            "mappedValue": "0.0"
-          },
-          {
-            "value": "1.0",
-            "mappedValue": "1.0"
-          }
-        ],
-        "precision": "5"
-      },
-      "exposeunscaledvalue": true
+      "unit": "Numeric"
     },
     {
-      "heliosType": "DCS.Common.ScaledNetworkValue",
+      "heliosType": "DCS.Common.NetworkValue",
       "device": "IFF",
       "name": "IFF Code Digit 2",
-      "description": "Mapped Output from lua min/max to desired range",
+      "description": "Numeric Value Between 0 and 1",
       "exports": [
         {
-          "format": "%.5f",
+          "format": "%0.3f",
           "id": "548"
         }
       ],
-      "valueDescription": "TODO: describe range of output values after calibration",
-      "unit": "Numeric",
-      "calibration": {
-        "points": [
-          {
-            "value": "0.0",
-            "mappedValue": "0.0"
-          },
-          {
-            "value": "1.0",
-            "mappedValue": "1.0"
-          }
-        ],
-        "precision": "5"
-      },
-      "exposeunscaledvalue": true
+      "unit": "Numeric"
     },
     {
-      "heliosType": "DCS.Common.ScaledNetworkValue",
+      "heliosType": "DCS.Common.NetworkValue",
       "device": "IFF",
       "name": "IFF Code Digit 3",
-      "description": "Mapped Output from lua min/max to desired range",
+      "description": "Numeric Value Between 0 and 1",
       "exports": [
         {
-          "format": "%.5f",
+          "format": "%0.3f",
           "id": "550"
         }
       ],
-      "valueDescription": "TODO: describe range of output values after calibration",
-      "unit": "Numeric",
-      "calibration": {
-        "points": [
-          {
-            "value": "0.0",
-            "mappedValue": "0.0"
-          },
-          {
-            "value": "1.0",
-            "mappedValue": "1.0"
-          }
-        ],
-        "precision": "5"
-      },
-      "exposeunscaledvalue": true
+      "unit": "Numeric"
     },
     {
-      "heliosType": "DCS.Common.ScaledNetworkValue",
+      "heliosType": "DCS.Common.NetworkValue",
       "device": "IFF",
       "name": "IFF Code Digit 4",
-      "description": "Mapped Output from lua min/max to desired range",
+      "description": "Numeric Value Between 0 and 1",
       "exports": [
         {
-          "format": "%.5f",
+          "format": "%0.3f",
           "id": "552"
         }
       ],
-      "valueDescription": "TODO: describe range of output values after calibration",
-      "unit": "Numeric",
-      "calibration": {
-        "points": [
-          {
-            "value": "0.0",
-            "mappedValue": "0.0"
-          },
-          {
-            "value": "1.0",
-            "mappedValue": "1.0"
-          }
-        ],
-        "precision": "5"
-      },
-      "exposeunscaledvalue": true
+      "unit": "Numeric"
     },
     {
       "heliosType": "DCS.Common.Switch",
@@ -7240,15 +6868,16 @@
       "heliosType": "DCS.Common.ScaledNetworkValue",
       "device": "Oxygen System",
       "name": "Cabin Pressure Altimeter",
-      "description": "Mapped Output from lua min/max to desired range",
+      "description": "Pressure Altitide Indication 0 to 50,000",
       "exports": [
         {
-          "format": "%.6f",
+          "format": "%.3f",
           "id": "618"
         }
       ],
-      "valueDescription": "TODO: describe range of output values after calibration",
-      "unit": "Numeric",
+      "unit": "Feet",
+      "valueDescription": "0 to 50,000",
+      "exposeunscaledvalue": false,
       "calibration": {
         "points": [
           {
@@ -7256,13 +6885,12 @@
             "mappedValue": "0.0"
           },
           {
-            "value": "0.094",
-            "mappedValue": "0.094"
+            "value": "1.0",
+            "mappedValue": "50000"
           }
         ],
-        "precision": "6"
-      },
-      "exposeunscaledvalue": true
+        "precision": "5"
+      }
     },
     {
       "heliosType": "DCS.Common.Switch",
@@ -7363,15 +6991,16 @@
       "heliosType": "DCS.Common.ScaledNetworkValue",
       "device": "Oxygen System",
       "name": "Oxygen Pressure",
-      "description": "Mapped Output from lua min/max to desired range",
+      "description": "Pressure in PSI 0 to 500",
       "exports": [
         {
-          "format": "%.5f",
+          "format": "%.3f",
           "id": "729"
         }
       ],
-      "valueDescription": "TODO: describe range of output values after calibration",
-      "unit": "Numeric",
+      "unit": "PoundsPerSquareInch",
+      "valueDescription": "0 to 500",
+      "exposeunscaledvalue": true,
       "calibration": {
         "points": [
           {
@@ -7380,12 +7009,11 @@
           },
           {
             "value": "1.0",
-            "mappedValue": "1.0"
+            "mappedValue": "500"
           }
         ],
         "precision": "5"
-      },
-      "exposeunscaledvalue": true
+      }
     },
     {
       "heliosType": "DCS.Common.Switch",
@@ -7760,44 +7388,16 @@
       "heliosType": "DCS.Common.ScaledNetworkValue",
       "device": "SAI",
       "name": "SAI Aircraft Reference Symbol",
-      "description": "Mapped Output from lua min/max to desired range",
+      "description": "Wings position",
       "exports": [
         {
-          "format": "%.4f",
+          "format": "%.3f",
           "id": "68"
         }
       ],
-      "valueDescription": "TODO: describe range of output values after calibration",
       "unit": "Numeric",
-      "calibration": {
-        "points": [
-          {
-            "value": "-1.0",
-            "mappedValue": "-1.0"
-          },
-          {
-            "value": "1.0",
-            "mappedValue": "1.0"
-          }
-        ],
-        "precision": "4"
-      },
-      "exposeunscaledvalue": true
-    },
-    {
-      "heliosType": "DCS.Common.ScaledNetworkValue",
-      "device": "SAI",
-      "name": "SAI Bank",
-      "description": "Mapped Output from lua min/max to desired range",
-      "exports": [
-        {
-          "format": "%.5f",
-          "id": "64"
-        }
-      ],
-      "unit": "Numeric",
-      "valueDescription": "TODO: describe range of output values after calibration",
-      "exposeunscaledvalue": true,
+      "valueDescription": "-1 to 1",
+      "exposeunscaledvalue": false,
       "calibration": {
         "points": [
           {
@@ -7815,30 +7415,58 @@
     {
       "heliosType": "DCS.Common.ScaledNetworkValue",
       "device": "SAI",
-      "name": "SAI Bank Arrow",
-      "description": "Mapped Output from lua min/max to desired range",
+      "name": "SAI Bank",
+      "description": "Aircraft Bank -180 to 180 Degrees",
       "exports": [
         {
-          "format": "%.4f",
-          "id": "72"
+          "format": "%.3f",
+          "id": "64"
         }
       ],
-      "valueDescription": "TODO: describe range of output values after calibration",
-      "unit": "Numeric",
+      "unit": "Degrees",
+      "valueDescription": "-180 to 180",
+      "exposeunscaledvalue": true,
       "calibration": {
         "points": [
           {
             "value": "-1.0",
-            "mappedValue": "-1.0"
+            "mappedValue": "-180"
           },
           {
             "value": "1.0",
-            "mappedValue": "1.0"
+            "mappedValue": "180"
           }
         ],
-        "precision": "4"
-      },
-      "exposeunscaledvalue": true
+        "precision": "5"
+      }
+    },
+    {
+      "heliosType": "DCS.Common.ScaledNetworkValue",
+      "device": "SAI",
+      "name": "SAI Bank Arrow",
+      "description": "Indicated Bank -180 to 180 degrees",
+      "exports": [
+        {
+          "format": "%.3f",
+          "id": "72"
+        }
+      ],
+      "unit": "Degrees",
+      "valueDescription": "-180 to 180",
+      "exposeunscaledvalue": true,
+      "calibration": {
+        "points": [
+          {
+            "value": "-1.0",
+            "mappedValue": "-180"
+          },
+          {
+            "value": "1.0",
+            "mappedValue": "180"
+          }
+        ],
+        "precision": "5"
+      }
     },
     {
       "heliosType": "DCS.Common.PushButton",
@@ -7889,48 +7517,21 @@
       "heliosType": "DCS.Common.ScaledNetworkValue",
       "device": "SAI",
       "name": "SAI Knob Arrow",
-      "description": "Mapped Output from lua min/max to desired range",
+      "description": "Knob Pointer",
       "exports": [
         {
-          "format": "%.4f",
+          "format": "%.3f",
           "id": "69"
         }
       ],
-      "valueDescription": "TODO: describe range of output values after calibration",
       "unit": "Numeric",
+      "valueDescription": "-1 to 1",
+      "exposeunscaledvalue": false,
       "calibration": {
         "points": [
           {
             "value": "-1.0",
             "mappedValue": "-1.0"
-          },
-          {
-            "value": "1.0",
-            "mappedValue": "1.0"
-          }
-        ],
-        "precision": "4"
-      },
-      "exposeunscaledvalue": true
-    },
-    {
-      "heliosType": "DCS.Common.ScaledNetworkValue",
-      "device": "SAI",
-      "name": "SAI Off Flag",
-      "description": "Mapped Output from lua min/max to desired range",
-      "exports": [
-        {
-          "format": "%.5f",
-          "id": "65"
-        }
-      ],
-      "valueDescription": "TODO: describe range of output values after calibration",
-      "unit": "Numeric",
-      "calibration": {
-        "points": [
-          {
-            "value": "0.0",
-            "mappedValue": "0.0"
           },
           {
             "value": "1.0",
@@ -7938,35 +7539,47 @@
           }
         ],
         "precision": "5"
-      },
-      "exposeunscaledvalue": true
+      }
+    },
+    {
+      "heliosType": "DCS.Common.NetworkValue",
+      "device": "SAI",
+      "name": "SAI Off Flag",
+      "description": "Numeric Value Between 0 and 1",
+      "exports": [
+        {
+          "format": "%0.3f",
+          "id": "65"
+        }
+      ],
+      "unit": "Numeric"
     },
     {
       "heliosType": "DCS.Common.ScaledNetworkValue",
       "device": "SAI",
       "name": "SAI Pitch",
-      "description": "Mapped Output from lua min/max to desired range",
+      "description": "Aircraft Pitch -90 to 90 Degrees",
       "exports": [
         {
-          "format": "%.6f",
+          "format": "%.3f",
           "id": "63"
         }
       ],
-      "unit": "Numeric",
-      "valueDescription": "TODO: describe range of output values after calibration",
+      "unit": "Degrees",
+      "valueDescription": "-90 to 90",
       "exposeunscaledvalue": true,
       "calibration": {
         "points": [
           {
             "value": "-1.0",
-            "mappedValue": "-1.0"
+            "mappedValue": "-90"
           },
           {
             "value": "1.0",
-            "mappedValue": "1.0"
+            "mappedValue": "90"
           }
         ],
-        "precision": "6"
+        "precision": "5"
       }
     },
     {
@@ -8080,45 +7693,18 @@
     },
     {
       "heliosType": "DCS.Common.ScaledNetworkValue",
-      "device": "Speed Brake",
-      "name": "Speed Brake Indicator",
-      "description": "Mapped Output from lua min/max to desired range",
-      "exports": [
-        {
-          "format": "%.4f",
-          "id": "363"
-        }
-      ],
-      "valueDescription": "TODO: describe range of output values after calibration",
-      "unit": "Numeric",
-      "calibration": {
-        "points": [
-          {
-            "value": "-1.0",
-            "mappedValue": "-1.0"
-          },
-          {
-            "value": "1.0",
-            "mappedValue": "1.0"
-          }
-        ],
-        "precision": "4"
-      },
-      "exposeunscaledvalue": true
-    },
-    {
-      "heliosType": "DCS.Common.ScaledNetworkValue",
       "device": "Trim Indicators",
       "name": "Pitch Trim Indicator",
-      "description": "Mapped Output from lua min/max to desired range",
+      "description": "Position of this Pointer",
       "exports": [
         {
-          "format": "%.4f",
+          "format": "%.3f",
           "id": "563"
         }
       ],
-      "valueDescription": "TODO: describe range of output values after calibration",
       "unit": "Numeric",
+      "valueDescription": "-1 to 1",
+      "exposeunscaledvalue": false,
       "calibration": {
         "points": [
           {
@@ -8130,23 +7716,23 @@
             "mappedValue": "1.0"
           }
         ],
-        "precision": "4"
-      },
-      "exposeunscaledvalue": true
+        "precision": "5"
+      }
     },
     {
       "heliosType": "DCS.Common.ScaledNetworkValue",
       "device": "Trim Indicators",
       "name": "Roll Trim Indicator",
-      "description": "Mapped Output from lua min/max to desired range",
+      "description": "Position of this Pointer",
       "exports": [
         {
-          "format": "%.4f",
+          "format": "%.3f",
           "id": "561"
         }
       ],
-      "valueDescription": "TODO: describe range of output values after calibration",
       "unit": "Numeric",
+      "valueDescription": "-1 to 1",
+      "exposeunscaledvalue": false,
       "calibration": {
         "points": [
           {
@@ -8158,9 +7744,8 @@
             "mappedValue": "1.0"
           }
         ],
-        "precision": "4"
-      },
-      "exposeunscaledvalue": true
+        "precision": "5"
+      }
     },
     {
       "heliosType": "DCS.Common.PushButton",
@@ -9558,15 +9143,16 @@
       "heliosType": "DCS.Common.ScaledNetworkValue",
       "device": "Vertical Velocity Indicator",
       "name": "VVI",
-      "description": "Mapped Output from lua min/max to desired range",
+      "description": "Climb/Dive -1 to 1 Rep -6000 to 6000",
       "exports": [
         {
-          "format": "%.4f",
+          "format": "%.3f",
           "id": "16"
         }
       ],
-      "valueDescription": "TODO: describe range of output values after calibration",
       "unit": "Numeric",
+      "valueDescription": "-1 to 1",
+      "exposeunscaledvalue": true,
       "calibration": {
         "points": [
           {
@@ -9578,9 +9164,8 @@
             "mappedValue": "1.0"
           }
         ],
-        "precision": "4"
-      },
-      "exposeunscaledvalue": true
+        "precision": "5"
+      }
     },
     {
       "heliosType": "DCS.Common.FlagValue",
