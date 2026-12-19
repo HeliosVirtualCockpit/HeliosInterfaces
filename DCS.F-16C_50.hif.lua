@@ -1,12 +1,14 @@
--- 1.6.6210.0000
+-- "version": "1.6.6210.0000",
+-- "commit": "929350691fa2e6c07c068ec843de1afe75c2c014",
+-- "type": "DCS",
+-- "name": "DCS F-16C_50",
+-- "module": "F-16C_50",
+-- "vehicles": "F-16C_50"
 
 -- Helios functions for F-16C_50
--- Stock Helios DCS.F-16C_50.hif.lua with F-16C DED and CMDS text export added.
---
--- Install: Documents\Helios\Interfaces\HeliosInterfaces\DCS.F-16C_50.hif.lua
--- together with the DCS.F-16C_50.hif.json supplied with it (same folder), then rerun the DCS setup
--- step in Helios Profile Editor so it regenerates the export driver.
---
+-- Stock Helios DCS.F-16C_50.hif.lua with F-16C DED and CMDS text export added. 
+-- Combined Controls for Fuel Total, Fuel Flow, Altimeter Pressure, Barometric Altimeter.
+
 -- Sent to Helios on the "DCS F-16C_50" interface:
 --   DED Output Data / DED_LINE_1 .. DED_LINE_5   24 characters each
 --   DED Output Data / DED_ALL_LINES               all 5 rows, separated by line breaks
@@ -26,6 +28,105 @@
 -- (Scripts/DCS-BIOS/lib/modules/displays/F_16C_DED.lua, GPL-3.0,
 -- https://github.com/DCS-Skunkworks/dcs-bios). Each entry is
 --     ["element name"] = { {column, row, {pages the element appears on}}, ... }
+
+-- ============================== Helios driver =================================
+
+function driver.processHighImportance(mainPanelDevice)
+    -- called at configured update rate
+
+    -- Send ADI Ball Values	
+	    helios.send(2050, string.format("%0.4f;0.0;%0.4f", mainPanelDevice:get_argument_value(17), mainPanelDevice:get_argument_value(18)))
+
+    -- Fuel Total
+        helios.send(
+        2180,
+        string.format(
+        "%.3f",
+        math.floor(mainPanelDevice:get_argument_value(730) * 10 + 0.0001) * 10000
+        + math.floor(mainPanelDevice:get_argument_value(731) * 10 + 0.0001) * 1000 
+        + (mainPanelDevice:get_argument_value(732) * 1000)
+    )
+)
+   -- Fuel Flow
+        helios.send(
+        2181,
+        string.format(
+        "%.2f",
+        math.floor(mainPanelDevice:get_argument_value(88) * 10 + 0.0001) * 10000
+        + math.floor(mainPanelDevice:get_argument_value(89) * 10 + 0.0001) * 1000
+        + (mainPanelDevice:get_argument_value(90) * 1000)
+    )
+)
+-- Altimeter Pressure
+        helios.send(
+        2182,
+        string.format(
+        "%.3f",
+        (math.floor(mainPanelDevice:get_argument_value(56) * 10 + 0.0001) % 10) * 1000
+        + (math.floor(mainPanelDevice:get_argument_value(57) * 10 + 0.0001) % 10) * 100
+        + (math.floor(mainPanelDevice:get_argument_value(58) * 10 + 0.0001) % 10) * 10
+        + (mainPanelDevice:get_argument_value(59) * 10) % 10
+    )
+)
+-- Altimeter Altitude
+        helios.send(
+        2183,
+        string.format(
+        "%.3f",
+        (math.floor(mainPanelDevice:get_argument_value(52) * 10 + 0.0001) % 10) * 10000
+        + (math.floor(mainPanelDevice:get_argument_value(53) * 10 + 0.0001) % 10) * 1000
+        + (mainPanelDevice:get_argument_value(51) % 1) * 1000
+    )
+)
+
+end
+
+function driver.processLowImportance(mainPanelDevice)
+
+    -- ---- DED: helios.parseIndication(6) -> DED Output Data / DED_LINE_1..5 ----
+    local ded = helios.parseIndication(6)
+    helios.send("2601", DED.getHeliosLine(ded, 1))  -- DED_LINE_1
+    helios.send("2602", DED.getHeliosLine(ded, 2))  -- DED_LINE_2
+    helios.send("2603", DED.getHeliosLine(ded, 3))  -- DED_LINE_3
+    helios.send("2604", DED.getHeliosLine(ded, 4))  -- DED_LINE_4
+    helios.send("2605", DED.getHeliosLine(ded, 5))  -- DED_LINE_5
+    helios.send("2600", DED.getHeliosAllLines(ded)) -- DED_ALL_LINES (all 5 rows)
+
+    -- ---- CMDS: helios.parseIndication(16) -> CMDS / CMDS_xx_Amount ----
+    local cmds = helios.parseIndication(16)
+    helios.send("2606", DED.getHeliosCMDS(cmds, "O1")) -- CMDS_O1_Amount
+    helios.send("2607", DED.getHeliosCMDS(cmds, "O2")) -- CMDS_O2_Amount
+    helios.send("2608", DED.getHeliosCMDS(cmds, "CH")) -- CMDS_CH_Amount
+    helios.send("2609", DED.getHeliosCMDS(cmds, "FL")) -- CMDS_FL_Amount
+
+    -- ---- UHF panel: indicators 10 and 11 -> UHF / UHF_CHAN_DISP, UHF_FREQ_DISP ----
+    helios.send("2620", DED.getHeliosUHFChannel(helios.parseIndication(DED.UHF_CHAN_INDICATOR)))   -- UHF_CHAN_DISP
+    helios.send("2621", DED.getHeliosUHFFrequency(helios.parseIndication(DED.UHF_FREQ_INDICATOR))) -- UHF_FREQ_DISP
+
+    -- ---- PFL -> PFL Output Data / PFL_LINE_1..5, PFL_ALL_LINES ----
+    -- run protected: a problem here must not stop the other exports
+    local ok, pfl = pcall(PFL.getHeliosLines)
+    if ok then
+        for row = 1, PFL.ROWS do
+            helios.send(tostring(2630 + row), pfl[row])  -- PFL_LINE_1..5
+        end
+        helios.send("2630", table.concat(pfl, "\n"))      -- PFL_ALL_LINES
+    elseif not PFL.errorLogged then
+        PFL.errorLogged = true
+        log.write("HELIOS.EXPORT", log.ERROR, "F-16C PFL export failed: " .. tostring(pfl))
+    end
+
+    if DED.DUMP_INDICATORS then
+        pcall(dumpIndicators)
+    end
+	
+	helios.send(2184, string.format("%1d", mainPanelDevice:get_argument_value(184)))
+    helios.send(2185, string.format("%1d", mainPanelDevice:get_argument_value(185)))
+	helios.send(3184, string.format("%1d", mainPanelDevice:get_argument_value(184)))
+    helios.send(3185, string.format("%1d", mainPanelDevice:get_argument_value(185)))
+
+end
+
 
 -- ============================== DED / CMDS text ===============================
 
@@ -1419,76 +1520,4 @@ local function dumpIndicators()
 	end
 end
 
--- ============================== Helios driver =================================
 
-function driver.processHighImportance(mainPanelDevice)
-    -- called at configured update rate
-
-    -- Send ADI Ball Values	
-	helios.send(2050, string.format("%0.4f;0.0;%0.4f", mainPanelDevice:get_argument_value(17), mainPanelDevice:get_argument_value(18)))
-
-    -- Fuel Total
-        helios.send(
-        2180,
-        string.format(
-            "%d",
-            (math.floor(mainPanelDevice:get_argument_value(730)*10)*10000)+ (math.floor(mainPanelDevice:get_argument_value(731) * 10) * 1000) + (math.floor(mainPanelDevice:get_argument_value(732) * 1000))
-        )
-    )
-    -- Fuel Flow
-        helios.send(
-        2181,
-        string.format(
-            "%d",
-			math.floor(mainPanelDevice:get_argument_value(88)*10)*10000 + math.floor(mainPanelDevice:get_argument_value(89)*10)*1000 + math.floor(mainPanelDevice:get_argument_value(90)*100)*10
-        )
-	)
-
-end
-
-function driver.processLowImportance(mainPanelDevice)
-
-    -- ---- DED: helios.parseIndication(6) -> DED Output Data / DED_LINE_1..5 ----
-    local ded = helios.parseIndication(6)
-    helios.send("2601", DED.getHeliosLine(ded, 1))  -- DED_LINE_1
-    helios.send("2602", DED.getHeliosLine(ded, 2))  -- DED_LINE_2
-    helios.send("2603", DED.getHeliosLine(ded, 3))  -- DED_LINE_3
-    helios.send("2604", DED.getHeliosLine(ded, 4))  -- DED_LINE_4
-    helios.send("2605", DED.getHeliosLine(ded, 5))  -- DED_LINE_5
-    helios.send("2600", DED.getHeliosAllLines(ded)) -- DED_ALL_LINES (all 5 rows)
-
-    -- ---- CMDS: helios.parseIndication(16) -> CMDS / CMDS_xx_Amount ----
-    local cmds = helios.parseIndication(16)
-    helios.send("2606", DED.getHeliosCMDS(cmds, "O1")) -- CMDS_O1_Amount
-    helios.send("2607", DED.getHeliosCMDS(cmds, "O2")) -- CMDS_O2_Amount
-    helios.send("2608", DED.getHeliosCMDS(cmds, "CH")) -- CMDS_CH_Amount
-    helios.send("2609", DED.getHeliosCMDS(cmds, "FL")) -- CMDS_FL_Amount
-
-    -- ---- UHF panel: indicators 10 and 11 -> UHF / UHF_CHAN_DISP, UHF_FREQ_DISP ----
-    helios.send("2620", DED.getHeliosUHFChannel(helios.parseIndication(DED.UHF_CHAN_INDICATOR)))   -- UHF_CHAN_DISP
-    helios.send("2621", DED.getHeliosUHFFrequency(helios.parseIndication(DED.UHF_FREQ_INDICATOR))) -- UHF_FREQ_DISP
-
-    -- ---- PFL -> PFL Output Data / PFL_LINE_1..5, PFL_ALL_LINES ----
-    -- run protected: a problem here must not stop the other exports
-    local ok, pfl = pcall(PFL.getHeliosLines)
-    if ok then
-        for row = 1, PFL.ROWS do
-            helios.send(tostring(2630 + row), pfl[row])  -- PFL_LINE_1..5
-        end
-        helios.send("2630", table.concat(pfl, "\n"))      -- PFL_ALL_LINES
-    elseif not PFL.errorLogged then
-        PFL.errorLogged = true
-        log.write("HELIOS.EXPORT", log.ERROR, "F-16C PFL export failed: " .. tostring(pfl))
-    end
-
-    if DED.DUMP_INDICATORS then
-        pcall(dumpIndicators)
-    end
-
-end
-
-
-
-function driver.processHighImportance(mainPanelDevice)
-
-end
