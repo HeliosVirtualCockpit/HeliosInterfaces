@@ -1,12 +1,14 @@
--- 1.6.6210.0000
+-- "version": "1.6.6210.0000",
+-- "commit": "929350691fa2e6c07c068ec843de1afe75c2c014",
+-- "type": "DCS",
+-- "name": "DCS F-16C_50",
+-- "module": "F-16C_50",
+-- "vehicles": "F-16C_50"
 
 -- Helios functions for F-16C_50
--- Stock Helios DCS.F-16C_50.hif.lua with F-16C DED and CMDS text export added.
---
--- Install: Documents\Helios\Interfaces\HeliosInterfaces\DCS.F-16C_50.hif.lua
--- together with the DCS.F-16C_50.hif.json supplied with it (same folder), then rerun the DCS setup
--- step in Helios Profile Editor so it regenerates the export driver.
---
+-- Stock Helios DCS.F-16C_50.hif.lua with F-16C DED and CMDS text export added. 
+-- Combined Controls for Fuel Total, Fuel Flow, Altimeter Pressure, Barometric Altimeter.
+
 -- Sent to Helios on the "DCS F-16C_50" interface:
 --   DED Output Data / DED_LINE_1 .. DED_LINE_5   24 characters each
 --   DED Output Data / DED_ALL_LINES               all 5 rows, separated by line breaks
